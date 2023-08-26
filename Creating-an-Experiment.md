@@ -17,7 +17,8 @@ The experiment configuration such as number of blocks, number of trials in each 
 ```
 
 ## Creating a JSON
-### A GUI for creating the required JSON file is available [here](https://github.com/SensoriMotorControlLab/jsons_for_vef)
+**A GUI for creating the required JSON file is available [here](https://github.com/SensoriMotorControlLab/jsons_for_vef)**
+
 Key value pairs are used to define the parameters of the experiment. Any key-value pair can be specified.
 
 | Key | Value | Description |
