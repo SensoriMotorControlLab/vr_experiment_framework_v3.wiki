@@ -8,6 +8,7 @@ Note: We also have a helper app to create working JSON files in a GUI (WIP).
 ### Currently supported tasks include:
 
 * Reaching tasks (e.g. visuomotor rotation tasks)
+* Slingshot tasks
 
 For paradigms like visuomotor rotations, we also have hardware and accessories you can use in the lab.
 ### Please contact Shanaa if interested!
