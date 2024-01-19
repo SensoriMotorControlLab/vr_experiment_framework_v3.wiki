@@ -1,4 +1,4 @@
-## Precusor
+## Precursor
 The experiment configuration such as number of blocks, number of trials in each block, and experiment type and so on are all read from a JSON file. This framework uses the UXF framework to do so. The JSON file can be found in the StreamingAssets. The structure is usually as this:
 ```json
 {
