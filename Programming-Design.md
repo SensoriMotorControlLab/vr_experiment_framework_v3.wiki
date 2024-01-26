@@ -1,3 +1,4 @@
+### Model-View-Controller (MVC)
 When implementing new tasks and features for the framework, base it off the MVC (Model-View-Controller) design. The following are from MDN Web Docs which gives a good summary of the whole software design aswell as each part: _MVC (Model-View-Controller) is a pattern in software design commonly used to implement user interfaces, data, and controlling logic. It emphasizes a separation between the software's business logic and display. This "separation of concerns" provides for a better division of labor and improved maintenance._
 
 ### Model
