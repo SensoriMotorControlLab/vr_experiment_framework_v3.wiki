@@ -9,4 +9,5 @@ The view defines how the app's data should be displayed.
 ### Controller
 The controller contains logic that updates the model and/or view in response to input from the users of the app.
 
-A good example of this is the ```CursorController``` script. In the script it accounts for the actual hand of the participant (model) and displays a cursor based on certain parameters (view) and also transforms the cursor (controller). For ```CursorController``` all these behaviours are implemented into one script. Dividing it into seperate scripts is possible and is up to the developer of the script. Developing based on this design can also help with other things like seperating real and fake so issues such as logging cursor for the hand position instead of the actual hand.
+### Example
+A good example of this is the ```CursorController``` script. In the script it accounts for the actual hand of the participant (model) and displays a cursor based on certain parameters (view) and also transforms the cursor (controller). For ```CursorController``` all these behaviours are implemented into one script. Dividing it into seperate scripts is possible and is up to the developer of the script.
