@@ -5,7 +5,7 @@ Handles everything regarding the experiment such as the creation, starting and e
 Reads in the JSON file and gets the parameters. Defines the blocks, sets values, and creates the Task objects based on these parameters. ```ExperimentGenerator``` is an object within the ```ExperimentController``` script
 
 ### InputHandler
-Handles the input of connected devices. Checks what input devices are connected at the start of a trial. 
+Handles the input (position and if applicable rotation) of connected devices. ```InputHandler``` handles input in two ways: as rays or spatial. Checks what input devices are connected at the start of a trial. 
 
 ### BaseTask
 Handle the actual experiment. Runs the experiment based on the parameters until everything is met. The ```ExperimentController``` checks if the current task is done and when seeing so moves on to the next one if available.
