@@ -1,20 +1,105 @@
-### ExperimentController 
-Handles everything regarding the experiment such as the creation, starting and ending tasks, moving on to the next task, and ending the experiment. ```ExperimentController``` is a singleton class.
+## ExperimentController 
+Handles everything regarding the experiment such as the creation, starting and ending tasks, moving on to the next task, and ending the experiment.
+### Parameters
+|Name|Summary|Access|Type|
+|----|-------|------|----|
+|expLists|Dictionary of the lists for experiment defined in ```ExperimentGenerator```|private|Dictionary<string, List<object>>|
+|tasks|List of the task objects that run the trials|private|List<BaseTask>|
+|scenePrefabs|The prefabs for the scene to be instanced|public|GameObject[]|
+|prefabs|Dictionary of scene prefabs, key is prefab name defined in ```scenePrefabs```|private|Dictionary<string, GameObject>|
+|vrCtlr|The VR controller GameObject|public|GameObject|
+|vrPrefab|The prefab to spawn if using VR|public|GameObject|
+|currentTask|The active task|private|BaseTask|
+|totalNumOfTrials|The total number of trials for the experiment|private|int|
+|totalNumOfBlocks|The total number of blocks|private|int|
+|useVR|Is the experiment using VR|private|bool|
+|isRunning|Is the experiment running|private|bool|
+### Functions
+|Name|Summary|Access|Returns|
+|----|-------|------|-------|
+|SessionBegin(Session session)|UXF SessionBegin method|public|void|
+|CenterOVRPlayerController()|Center the OVRPlayerController to the dock location|public|void|
+|BeginNextTrial()|Begin the next trial, if available. On the final trial this call will end the experiment|public|void|
+|TrialBegin()|UXF TrialBegin method|public|void|
+|TrialEnd()|UXF TrialEnd method|public|void|
+|OnSessionEnd()|UXF OnSessionEnd method|public|void|
 
-### ExperimentGenerator
+
+## ExperimentGenerator
 Reads in the JSON file and gets the parameters. Defines the blocks, sets values, and creates the Task objects based on these parameters. ```ExperimentGenerator``` is an object within the ```ExperimentController``` script
 
-### InputHandler
-Handles the input (position and if applicable rotation) of connected devices. ```InputHandler``` handles input in two ways: as rays or spatial. Checks what input devices are connected at the start of a trial. 
+## InputHandler
+Handles the input (position and if applicable rotation) of connected devices. ```InputHandler``` handles input in two ways: as rays or spatial. Checks what input devices are connected at the start of a trial.
+### Parameters
+|Name|Summary|Access|Type|
+|----|-------|------|----|
+|vrHands|the hands to use if using VR, the string key is the name of the hand (not necessarily the GameObject) default is LeftHand and RightHand|private|Dictionary<string, GameObject>|
+|inputDevices|dictionary of the imputed devices, the int key is level of priority (higher value means first to call), sorted by lowest priority to highest priority by default|private|SortedDictionary<int, InputDeviceProperties>|
+|InputType|defined as NONE, SPATIAL (XYZ 3D space), and RAY (raycast, usually the ray origin|public|enum|
+|HIGHEST_PRIORITY|Highest priority for the InputHandler (usually VR touch controllers)|private|const int|
+|HEADSET_DEVICE_NAME|Name Unity InputDevice associated with the headset device when using OpenXR|private|const string|
+|MOUSE_NAME|Name Unity InputDevice associated with the mouse|private|const string|
+|TOUCH_CONTROLLER_NAME|Name Unity InputDevice associated with the VR controllers when using OpenXR|private|const string|
+|domHand|Dominant hand to track|private string|
+## Functions
+|Name|Summary|Access|Returns|
+|----|-------|------|-------|
+|InputPositionUpdate()|delegate for ```InputDeviceProperties``` position update|public|delegate Vector3|
+|InputRotationUpdate()|delegate for ```InputDeviceProperties``` rotation update|public|delegate Quaternion|
+|UseThisDevice(string deviceName)|called at the start of a trial, gets the key ```per_block_input_device``` from the JSON to set the priority of the given ```deviceName``` to highest priority, tries to move around devices in ```inputDevices``` dictionary before setting to ```HIGHEST_PRIORITY```|public|void|
+|GetInputDevices()|gets the SortedDictionary inputDevices|public|SortedDictionary<int, InputDeviceProperties>|
+|GetVRHands()|gets the Dictionary ```vrHands```|public|Dictionary<string, GameObject>|
+|FindHandAnchors()|finds the VR hands GameObjects (default names LeftHand Controller and RightHand Controller)|public|void|
+|FindDevices()|go through InputDevices connected, create ```InputDeviceProperties``` objects from found InputDevices, and adds then adds them to ```inputDevices``` and sets priority based on device name|public|void|
+|GetHandPosition(...)|gets position of hand, no parameter gets domHand position overload takes string to get specific hand|public|Vector3|
+|GetHandRotation(...)|gets rotation of hand, no parameter gets domHand rotation overload takes string to get specific hand|public|Quaternion|
+|SetDominantHand(string newDomHand)|set string ```domHand``` (should be LeftHand or RightHand)|public|void|
+|GetDominantHand()|get the dominant hand GameObject|public|GameObject|
+|GetDominantHandString()|get ```domHand```|public|string|
+|GetPosition(...)|Get the highest priority device connected and returns said devices position, has overload method that takes int priority and returns device position with that priority and Vector3.zero otherwise|public|Vector3|
+|GetRotation(...)|Get the highest priority device connected and returns said devices rotation, has overload method that takes int priority and returns device rotation with that priority and Quaternion.identity otherwise|public|Quaternion|
+|GetRayPosition()|Get the highest priority device of RAY inputType and returns said devices position, returns Vector3.zero otherwise|public|Vector3|
+|IsRaycastColliding(Plane plane)|Returns true or false if the ray casting onto the plane collides|public|bool|
+|GetRaycastPosition(Plane plane)|Get the hit position of a ray onto a plane|public|Vector3|
+|GetSpatialPosition()|Get the highest priority device of SPATIAL inputType and returns said devices position|public|Vector3|
+|GetSpatialRotation()|Get the highest priority device of SPATIAL inputType and returns said devices rotation|public|Quaternion|
 
-### BaseTask
-Handle the actual experiment. Runs the experiment based on the parameters until everything is met. The ```ExperimentController``` checks if the current task is done and when seeing so moves on to the next one if available.
 
-### Steps
+
+## BaseTask
+Handle the actual experiment (spawning prefabs checking, if location reached, etc). Runs the experiment based on the parameters until everything is met. The ```ExperimentController``` checks if the current task is done and when seeing so moves on to the next one if available. When creating a new task inherit from this task.
+### Parameter
+|Name|Summary|Access|Type|
+|----|-------|------|-------|
+|home|home GameObject for the experiment; this is usually the position the participant reaches to end the trial (after reaching for the target)|protected|GameObject|
+|dock|docking GameObject for the experiment; this is usually the position the participant reaches to for the start of the trial|protected|GameObject|
+|plane|plane object for the scene|protected|GameObject|
+|target|target GameObject for the experiment; this is usually the position the participant reaches to|protected|GameObject|
+|cursor|the experiments cursor; used to set the CursorController cursor GameObject|protected|GameObject|
+|prefabCamera|camera for the prefab when not using VR|protected|Camera|
+|taskPrefab|prefab for the task|protected|GameObject|
+|targetAngles|angles for the target rotation|protected|List<float>|
+|currentTrial|current trial number for the task|protected|int|
+|totalTrials|total number of trials for the task|protected|int|
+|currentStep|current step for the task, increases when actions are complete (i.e. reaching a location), and when this becomes equal to ```maxSteps``` the parameter ```finished``` = true and the task for this current number of trials is complete|protected|int|
+|maxSteps|number of steps for the task to be finished|protected|int|
+|finished|have we reached the final step|protected|bool|
+|ready|has the task been setup by calling ```SetUp()```|public|bool|
+### Functions
+Most are virtual and are expected to be called from the child classes.
+|Name|Summary|Access|Returns|
+|----|-------|------|-------|
+|SetUp()|called once to setup and instantiate the task objects|public virtual|void|
+|TaskBegin()|called when the task begins|public virtual|void|
+|TaskEnd()|called when the task ends|public virtual|void|
+|IncrementStep()|increments the step returns true or false if we reached the final step|public virtual|void|
+|LogParameters()|log parameters when a trial ends|public abstract|void|
+
+## Steps
 Each task has steps that define the progression of the experiment. Once ```maxSteps``` is reached the task is finished **for that trial**.
 
-### UXF
+## UXF
 UXF has it that certain events can be called using UXF. This framework utilizes this feature, hence the naming convention for some of the methods. However UXF does not observe and handle the task itself. That being you can not define to UXF when a trial is done. Instead a call has to be made using the ```session``` (located in ```ExperimentController```) to tell it the trial is done. For UXF ```Session```, ```Block```, and ```Trial``` have similar methods such as get and set methods. 
 
-### Session
+## Session
 UXF class, defines the current session reads in participant and JSON file. Defines the blocks, trials, and other parameters all set by ```ExperimentGenerator```. 
