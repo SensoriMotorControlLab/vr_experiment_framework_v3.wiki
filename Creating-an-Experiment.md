@@ -27,10 +27,10 @@ Key value pairs are used to define the parameters of the experiment. Any key-val
 |user_vr|boolean|is the experiment in VR|
 |optional_params|object array|array of varying elements that are used in certain cases|
 |per_block_task|string array|the type of experiment run in the block|
-|per_block_*|any|keys with the per_block_ prefix will be associated with each corresponding block
+|per_block_*|any|keys with the per_block_ prefix will be associated with each corresponding block|
 |per_trial_*|string|the values for keys with the per_trial_ prefix should associate with a key-value pair defined in the JSON|
 
-Regarding the per_trial_ prefix, in the example above you can see that the ```"per_trial_target_angle"``` has a value of ```"ta1"``` which is later defined in the JSON with another key-value pair ```"ta1":[...]```
+Regarding the `per_block_` and `per_trial_` prefix; the objects will be added with the same key without the respective `per_block_' or 'per_trial_'. For example above you can see that the `"per_trial_target_angle"` will become just `"target_angle"`.
 
 ## Creating your first task
 Task are the class that handle running the trials. You can think as a single Task as a Block. That being for every block there will be a task that represents it and runs the trials for that block. All tasks inherit from the abstract class ```BaseTask```. The abstract methods that must be overriden are: ```SetUp()```,```TaskBegin()```,```TaskEnd()```, and ```LogParameters()```. 
