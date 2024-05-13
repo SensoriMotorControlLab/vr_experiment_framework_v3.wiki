@@ -47,7 +47,7 @@ Handles the input (position and if applicable rotation) of connected devices. `I
 |----|-------|------|-------|
 |InputPositionUpdate()|Delegate for `InputDeviceProperties` position update|public|delegate Vector3|
 |InputRotationUpdate()|Delegate for `InputDeviceProperties` rotation update|public|delegate Quaternion|
-|UseThisDevice(string deviceName)|Called at the start of a trial, gets the key `per_block_input_device` from the JSON to set the priority of the given `deviceName` to highest priority, tries to move around devices in `inputDevices` dictionary before setting to `HIGHEST_PRIORITY`|public|void|
+|UseThisDevice(string deviceName)|Called at the start of a trial, gets the key `per_block_input_name` from the JSON to set the priority of the given `deviceName` to highest priority, tries to move around devices in `inputDevices` dictionary before setting to `HIGHEST_PRIORITY`|public|void|
 |GetInputDevices()|Gets the SortedDictionary inputDevices|public|SortedDictionary<int, InputDeviceProperties>|
 |GetVRHands()|Gets the Dictionary `vrHands`|public|Dictionary<string, GameObject>|
 |FindHandAnchors()|Finds the VR hands GameObjects (default names LeftHand Controller and RightHand Controller)|public|void|
