@@ -2,18 +2,24 @@
 The experiment configuration such as number of blocks, number of trials in each block, and experiment type and so on are all read from a JSON file. This framework uses the UXF framework to do so. The JSON file can be found in the StreamingAssets. The structure is usually as this:
 ```json
 {
-  "experiment_name": "reach_to_target",
-  "use_vr": false,
-  "optional_params": [],
-  "trials_in_block": [ 4, 1, 4 ],
-  "per_block_task": [ "reach_to_target", "instruction", "reach_to_target" ],
-  "per_block_input_name": [ "mouse", "mouse", "mouse" ],
-  "per_block_rotation": [ 0, 0, 30 ],
-  "per_block_instruction": [ null, "ins1", null ],
-  "per_trial_target_angle": [ "ta1", null, "ta2" ],
-  "ta1":[90,45,125, 100],
-  "ta2":[50,130,70, 110],
-  "ins1": "Reach to the target as fast as possible."
+"session_1": {
+    "experiment_name": "reach_to_target",
+    "use_vr": false,
+    "optional_params": {
+        "linkPseudoRandom": [
+          "per_block_list_target_angle"
+    ]},
+    "trials_in_block": [ 4, 1, 4 ],
+    "per_block_task": [ "reach", "instruction", "reach" ],
+    "per_block_input_name": [ "mouse", "mouse", "mouse" ],
+    "per_block_rotation": [ 0, 0, 30 ],
+    "per_block_instruction": [ null, "ins1", null ],
+    "per_block_list_target_angle": [ "ta1", null, "ta2" ],
+    "ta1":[90,45,125, 100],
+    "ta2":[50,130,70, 110],
+    "ins1": "Reach to the target as fast as possible."
+  },
+  [...]
 }
 ```
 
@@ -89,7 +95,7 @@ public ExampleTask : BaseTask
 }
 ```
 
-From here within `ExperimentController` in `Start()` you need to add in the new task you added into `taskDict`. See below for an example. There should also be a respective prefab within `Assets > Resources > Prefabs` in the Unity Editor. The prefab naming convention is `(The dictionary string) + Prefab`; some exmaples are for a reach task the prefab would be called ReachPrefab or for a throw task ThrowPrefab.
+From here within `ExperimentController` in `Start()` you need to add in the new task you added into ```taskDict```. See below for an example. There should also be a respective prefab within `Assets > Resources > Prefabs` in the Unity Editor. The prefab naming convention is `(The dictionary string) + Prefab`; some exmaples are for a reach task the prefab would be called ReachPrefab or for a throw task ThrowPrefab.
 
 ```csharp
 [...]
@@ -110,5 +116,5 @@ From here within `ExperimentController` in `Start()` you need to add in the new 
 
 **bool incrementSteps()** - will increment to the next step, when max steps are reached the trial is done, returns ```finished```
 
-**cleanup** - ```ExperimentController``` has an array of task representing the blocks, once a task is done it moves on to the next task, the scripts are never destroyed. Cleanup for assets for a task are handled by `TaskEnd()` for the respective task.
+**cleanup** - `ExperimentController` has an array of task representing the blocks, once a task is done it moves on to the next task, the scripts are never destroyed. Cleanup for assets for a task are handled by `TaskEnd()` for the respective task.
 
