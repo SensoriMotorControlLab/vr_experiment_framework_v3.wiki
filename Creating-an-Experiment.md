@@ -7,6 +7,7 @@ The experiment configuration such as number of blocks, number of trials in each 
   "optional_params": [],
   "trials_in_block": [ 4, 1, 4 ],
   "per_block_task": [ "reach_to_target", "instruction", "reach_to_target" ],
+  "per_block_input_name": [ "mouse", "mouse", "mouse" ],
   "per_block_rotation": [ 0, 0, 30 ],
   "per_block_instruction": [ null, "ins1", null ],
   "per_trial_target_angle": [ "ta1", null, "ta2" ],
@@ -88,39 +89,26 @@ public ExampleTask : BaseTask
 }
 ```
 
-From here within ```ExperimentGenerator``` in ```GenerateTasks()``` you need to add in the new task you added. The ```ExperimentGeneartor``` handles everything there is in creating the experiment in Unity.
+From here within `ExperimentController` in `Start()` you need to add in the new task you added into `taskDict`. See below for an example. There should also be a respective prefab within `Assets > Resources > Prefabs` in the Unity Editor. The prefab naming convention is `(The dictionary string) + Prefab`; some exmaples are for a reach task the prefab would be called ReachPrefab or for a throw task ThrowPrefab.
 
 ```csharp
 [...]
-    public void GenerateTasks()
+    public void Start()
     {
-        Session s = ExperimentController.Instance.Session;
+        [...]
 
-        foreach (Block theBlock in s.blocks)
-        {
-            switch (theBlock.settings.GetString("task"))
-            {
-                [...]
-                //so in here we add the new task we made
-                //let us say in this case we defined it in the JSON
-                //per_block_task as "sample" for this task
-                case ("sample")
-                    SampleTask sampleTask = ExperimentController.Instance.gameObject.AddComponent<SampleTask>();
-                    sampleTask.enabled = false;
-                    ExperimentController.Instance.Tasks.Add(sampleTask);
-                    break;
-            }
-        }
+        taskDict["slingShot"] = new SlingshotTask();
+        taskDict["reachToTarget"] = new ReachTask();
+        taskDict["instruction"] = new InstructionTask();
+        taskDict["example"] = new ExampleTask();
     }
 [...]
 ```
 
 ## More on Tasks
-**steps** - experiments are broken down in steps defined by the task, there is a ```currentStep``` and ```maxSteps```
+**steps** - experiments are broken down in steps defined by the task, there is a ```currentStep``` and ```maxSteps```. Once `currentSteps` equals `maxSteps` the task is complete. 
 
 **bool incrementSteps()** - will increment to the next step, when max steps are reached the trial is done, returns ```finished```
 
-**clean up** - ```ExperimentController``` has an array of task representing the blocks, once a task is done it moves on to the next task, the scripts are never destoryed (this is why ```TaskEnd()``` exists)
-
-Remember tasks act like blocks. So when the next trial starts for a task (or block) ```TaskBegin()``` is called, as such it is best to reset values in here.
+**cleanup** - ```ExperimentController``` has an array of task representing the blocks, once a task is done it moves on to the next task, the scripts are never destroyed. Cleanup for assets for a task are handled by `TaskEnd()` for the respective task.
 
