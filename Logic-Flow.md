@@ -41,6 +41,7 @@ Handles the input (position and if applicable rotation) of connected devices. `I
 |HEADSET_DEVICE_NAME|Name Unity InputDevice associated with the headset device when using OpenXR|private|const string|
 |MOUSE_NAME|Name Unity InputDevice associated with the mouse|private|const string|
 |TOUCH_CONTROLLER_NAME|Name Unity InputDevice associated with the VR controllers when using OpenXR|private|const string|
+|JSON_VR|JSON string to use VR controllers|public|const string|
 |domHand|Dominant hand to track|private|string|
 ### Functions
 |Name|Summary|Access|Returns|
