@@ -30,7 +30,7 @@ Reads in the JSON file and gets the parameters. Defines the blocks, sets values,
 
 
 ## InputHandler
-Handles the input (position and if applicable rotation) of connected devices. `InputHandler` handles input in two ways: as rays or spatial. Checks what input devices are connected at the start of a trial.
+Handles the input (position and if applicable rotation) of connected devices. `InputHandler` handles input in two ways: as rays or spatial. Checks what input devices are connected at the start of a trial. New devices types need be defined within `CreateInputDeviceProperty(InputDevice inputDevice)`
 ### Members
 |Name|Summary|Access|Type|
 |----|-------|------|----|
@@ -48,6 +48,7 @@ Handles the input (position and if applicable rotation) of connected devices. `I
 |----|-------|------|-------|
 |InputPositionUpdate()|Delegate for `InputDeviceProperties` position update|public|delegate Vector3|
 |InputRotationUpdate()|Delegate for `InputDeviceProperties` rotation update|public|delegate Quaternion|
+|CreateInputDeviceProperty(InputDevice inputDevice)|Returns InputDeviceProperty based on the passed InputDevice. Define specific device names and cases for specific devices here.|private|InputDeviceProperty| 
 |UseThisDevice(string deviceName)|Called at the start of a trial, gets the key `per_block_input_name` from the JSON to set the priority of the given `deviceName` to highest priority, tries to move around devices in `inputDevices` dictionary before setting to `HIGHEST_PRIORITY`|public|void|
 |GetInputDevices()|Gets the SortedDictionary inputDevices|public|SortedDictionary<int, InputDeviceProperties>|
 |GetVRHands()|Gets the Dictionary `vrHands`|public|Dictionary<string, GameObject>|
@@ -102,7 +103,7 @@ Each task has steps (an integer) that define the progression of the experiment. 
 
 
 ## UXF
-UXF has it that certain events can be called using UXF. This framework utilizes this feature, hence the naming convention for some of the methods. However UXF does not observe and handle the task itself. That being you can not define to UXF when a trial is done. Instead a call has to be made using the ```session``` (located in ```ExperimentController```) to tell it the trial is done. For UXF `Session`, `Block`, and `Trial` have similar methods such as get and set methods. 
+UXF has it that certain events can call certain functions. These are defined in the UXF object in the Unity Scene. This framework utilizes this feature, hence the naming convention for some of the methods. `ExperimentConttroller` handles running trials, starting the next trial, and ending the session. During all that UXFs event system is used to make the calls at each stage the experiment is at (Session being, task begin, task end, etc). 
 
 
 ## Session
