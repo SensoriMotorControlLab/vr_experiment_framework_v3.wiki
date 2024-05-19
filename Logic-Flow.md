@@ -1,6 +1,6 @@
 ## ExperimentController 
 Handles everything regarding the experiment such as the creation, starting and ending tasks, moving on to the next task, and ending the experiment.
-### Parameters
+### Members
 |Name|Summary|Access|Type|
 |----|-------|------|----|
 |expLists|Dictionary of the lists for experiment defined in `ExperimentGenerator`|private|Dictionary<string, List\<object>>|
@@ -31,7 +31,7 @@ Reads in the JSON file and gets the parameters. Defines the blocks, sets values,
 
 ## InputHandler
 Handles the input (position and if applicable rotation) of connected devices. `InputHandler` handles input in two ways: as rays or spatial. Checks what input devices are connected at the start of a trial.
-### Parameters
+### Members
 |Name|Summary|Access|Type|
 |----|-------|------|----|
 |vrHands|The hands to use if using VR, the string key is the name of the hand (not necessarily the GameObject) default is LeftHand and RightHand|private|Dictionary<string, GameObject>|
@@ -69,7 +69,7 @@ Handles the input (position and if applicable rotation) of connected devices. `I
 
 ## BaseTask
 Handles the actual experiment (spawning prefabs, checking if location reached, incrementing a step, etc). Task is considered complete when `currentStep` equals `maxSteps`. The `ExperimentController` checks if the current task is done and when seeing so moves on to the next one if available. When creating a new task inherit from `BaseTask`.
-### Parameters
+### Members
 |Name|Summary|Access|Type|
 |----|-------|------|-------|
 |home|Home GameObject for the experiment; this is usually the position the participant reaches to end the trial (after reaching for the target)|protected|GameObject|
