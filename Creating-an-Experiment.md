@@ -42,7 +42,7 @@ Regarding the `per_block_` and `per_trial_` prefix; the objects will be added wi
 ## Creating your first task
 Task are the class that handle running the trials. You can think as a single Task as a UXF Block. That being for every block there will be a task that represents it and runs the trials for that block. All tasks inherit from the class `BaseTask`. It is best to call the base class function for the virtual methods: `SetUp()`, `TaskBegin()`, and `TaskEnd()`. The abstract methods that must be overriden are: `LogParameters()`. 
 
-Within the JSON file depending on the `per_block_task` defined an Task object will be created. The child class must then be defined in `ExperimentController` (shown in the next exmaple). So let's create a `BaseTask` child class:
+Within the JSON file depending on the `per_block_task` defined an Task object will be created. The child class must then be defined in `ExperimentController` (shown in the next example). So let's create a `BaseTask` child class:
 
 ```csharp
 public ExampleTask : BaseTask
@@ -78,7 +78,6 @@ public ExampleTask : BaseTask
         base.TaskBegin();
         //the task start
         //set values, etc.
-        finished = false;
         currentStep = 0;
     }
     
