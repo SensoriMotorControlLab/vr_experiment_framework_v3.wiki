@@ -27,6 +27,19 @@ Handles everything regarding the experiment such as the creation, starting and e
 
 ## ExperimentGenerator
 Reads in the JSON file and gets the parameters. Defines the blocks, sets values, and creates the Task objects based on these parameters. `ExperimentGenerator` is an object within the `ExperimentController` script
+### Members
+|Name|Summary|Access|Type|
+|----|-------|------|----|
+|pseudoRandomOrder |List of the order of the pseudo randomization |private | List<int>|
+### Functions
+|Name|Summary|Access|Input|Returns|
+|----|-------|------|-----|-------|
+|GenerateBlocks|Read the experiment JSON file and generate the blocks|public|n/a|n/a|
+|GenerateTasks|Create task objects based on experiment settings from JSON file. When creating a new Task object, said object needs to be added here or it will not be handled|private|n/a|n/a|
+|PseudoRandom|Pseudo randomizes the list of objects|private|string key: the key that corresponds to the list in the JSON to be pseudo-randomized.
+Block theBlock: the block in which the pseudo-randomized list is going to be placed at|A list of objects that have been shuffled|
+|GenerateIntegerList|Generates a list of integers from min to max|private|int min: the minimum range to be added to the list.
+int max: the maximum range to |A list of integers from the minimum to the maximum|
 
 
 ## InputHandler
