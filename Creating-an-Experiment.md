@@ -92,22 +92,9 @@ public ExampleTask : BaseTask
 }
 ```
 
-From here within `ExperimentController` in `Start()` you need to add in the new task you added into `taskDict`. See below for how. There should also be a respective prefab within `Assets > Resources > Prefabs` in the Unity Editor. The prefab naming convention is `(the dictionary string) + Prefab`; for example, for the ReachTask the prefab would be called ReachPrefab or for ThrowTask the prefab would be ThrowPrefab. There are objects in these prefabs that also follow a naming scheme. It is best to copy a prefab from the preexisting ones and remove objects that are not needed (keeping at least the camera) and adding ones needed.
+There should also be a respective prefab within `Assets > Resources > Prefabs` in the Unity Editor. The prefab naming convention is `(the dictionary string) + Prefab`; for example, for the ReachTask the prefab would be called ReachPrefab or for ThrowTask the prefab would be ThrowPrefab. Also attached to the parent object in the hierarchy is the script we made. So going back to the last example: the ReachPrefab gameobject would have the ReachTask component attached to it and the ThrowPrefab would have the ThrowTask script attached to it. There are objects in these prefabs that also follow a naming scheme. It is best to copy a prefab from the preexisting ones and remove objects that are not needed (keeping at least the camera) and adding ones needed.
 
-```csharp
-[...]
-    public void Start()
-    {
-        [...]
-
-        taskDict["slingShot"] = new SlingshotTask();
-        taskDict["reachToTarget"] = new ReachTask();
-        taskDict["instruction"] = new InstructionTask();
-        taskDict["example"] = new ExampleTask(); //The prefab would then be called ExamplePrefab
-    }
-[...]
-```
-Now within the newly created ExampleClass the `LogParameter()` must be overridden as it is an abstract method. The rest of the tasks functionality is up to the creator. New functions and fields can be created if needed. Calls to the parent functions for the virtual functions (`Setup()`, `TaskBegin()`, and `TaskEnd()`) are recommended to be called within the child classes. Some of these functions call to find objects that are commonly found in tasks (things such as the `PrefabCamera`).
+Now within the newly created ExampleClass the `LogParameter()` must be overridden as it is an abstract method. The rest of the tasks functionality is up to the creator. New functions and fields can be created if needed. Calls to the parent functions for the virtual functions (`Setup()`, `TaskBegin()`, and `TaskEnd()`) are recommended to be called within the child classes. Some of these functions call to find objects that are commonly found in tasks (for example the `PrefabCamera`).
 
 
 ## More on Tasks
