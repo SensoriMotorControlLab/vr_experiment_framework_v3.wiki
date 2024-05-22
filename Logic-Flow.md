@@ -4,9 +4,7 @@ Handles everything regarding the experiment such as the creation, starting and e
 |Name|Summary|Access|Type|
 |----|-------|------|----|
 |expLists|Dictionary of the lists for experiment defined in `ExperimentGenerator`|private|Dictionary<string, List\<object>>|
-|tasks|List of the task objects that run the trials|private|List\<BaseTask>|
-|scenePrefabs|The prefabs for the scene to be instanced|public|GameObject[]|
-|prefabs|Dictionary of scene prefabs, key is prefab name defined in `scenePrefabs`|private|Dictionary<string, GameObject>|
+|taskPrefabNames|List of the prefab names in Resources > Prefab to spawn|public|List\<string>|
 |vrCtlr|The VR controller GameObject|public|GameObject|
 |vrPrefab|The prefab to spawn if using VR|public|GameObject|
 |currentTask|The active task|private|BaseTask|
