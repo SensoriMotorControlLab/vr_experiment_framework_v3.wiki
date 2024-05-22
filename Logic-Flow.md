@@ -28,12 +28,12 @@ Reads in the JSON file and gets the parameters. Defines the blocks, sets values,
 ### Members
 |Name|Summary|Access|Type|
 |----|-------|------|----|
-|pseudoRandomOrder |List of the order of the pseudo randomization |private | List<int>|
+|pseudoRandomOrder |List of the order of the pseudo randomization |private | List\<int>|
 ### Functions
 |Name|Summary|Access|Returns|
 |----|-------|------|-------|
-|GenerateBlocks|Read the experiment JSON file and generate the blocks|public|n/a|
-|GenerateTasks|Create task objects based on experiment settings from JSON file. When creating a new Task object, said object needs to be added here or it will not be handled|private|n/a|
+|GenerateBlocks|Read the experiment JSON file and generate the blocks|public|void|
+|GenerateTasks|Create task objects based on experiment settings from JSON file. When creating a new Task object, said object needs to be added here or it will not be handled|private|void|
 |PseudoRandom|Pseudo randomizes the list of objects|private|A list of objects that have been shuffled|
 |GenerateIntegerList|Generates a list of integers from min to max|private|A list of integers from the minimum to the maximum|
 
