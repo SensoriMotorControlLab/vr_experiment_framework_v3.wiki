@@ -37,7 +37,7 @@ Key value pairs are used to define the parameters of the experiment. Other key-v
 
 Regarding the `per_block_` and `per_trial_` prefix; the objects will be added with the same key without the respective `per_block_` or `per_trial_`. For example above the `"per_block_list_target_angle"` will become just `"list_target_angle"` and will associate with the same list value in the JSON.
 
-## Creating a first task
+## Creating a task script
 The `BaseTask` class handles setting up and running the trials. This is done from `ExperimentController` which calls on functions within `currentTask`.  You can think as a single Task as a UXF Block. That being for every block there will be a task that represents it and runs the trials for that block; as such `currentTask` represents the current block. All tasks inherit from the class `BaseTask`. It is best to call the base class function for the virtual methods: `SetUp()`, `TaskBegin()`, and `TaskEnd()`. The abstract methods that must be overridden are: `LogParameters()`. Below is an example of making a new task:
 
 ```csharp
