@@ -11,5 +11,3 @@ Note: We also have a helper app to create working JSON files in a GUI (WIP).
 * Slingshot tasks
 
 For paradigms like visuomotor rotations, we also have hardware and accessories you can use in the lab.
-### Please contact Shanaa if interested!
-[s.modcha@gmail.com](mailto:s.modcha@gmail.com)
