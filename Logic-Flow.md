@@ -75,6 +75,7 @@ Handles the input (position and if applicable rotation) of connected devices. `I
 |GetRaycastPosition(Plane plane)|Get the hit position of a ray onto a plane|public|Vector3|
 |GetSpatialPosition()|Get the highest priority device of SPATIAL inputType and returns said devices position|public|Vector3|
 |GetSpatialRotation()|Get the highest priority device of SPATIAL inputType and returns said devices rotation|public|Quaternion|
+|GetHandVelocity(string hand)|Get velocity of hand controller|public|Vector3|
 
 
 ## BaseTask
