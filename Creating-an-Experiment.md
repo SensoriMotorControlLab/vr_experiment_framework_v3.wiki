@@ -61,12 +61,11 @@ public ExampleTask : BaseTask
         base.SetUp();
         //setup the task
         //instantiate objects, think of it like Start()
-        finished = false;
-        currentStep = 0;
         maxSteps = 5;
 
-        currentTrial = 0;
-        totalTrials = expController.Session.CurrentBlock.trials.Count;
+        exampleObject = GameObject.Find("ExampleObject");
+
+        exampleFloat = 3.145f;
     }
 
     public override void TaskBegin()
@@ -74,25 +73,28 @@ public ExampleTask : BaseTask
         base.TaskBegin();
         //the task start
         //set values, etc.
-        currentStep = 0;
+        exampleObject.tranform.position = home.transform.position;
     }
     
     public override void TaskEnd()
     {
         //clean up
         base.TaskEnd();
+
+        Destroy(exampleObject);
     }
 
     public override void LogParameters()
     {
         //log the task parameters
+        session.CurrentTrial.result["columnName"] = columnValue;
     }
 }
 ```
 ## Creating a task prefab
-Within the JSON file depending on the `per_block_task` defined the name will be added to a list in `ExperimentController` called `taskPrefabNames`. There should also be a respective prefab within `Assets > Resources > Prefabs` in the Unity Editor. The prefab naming convention is `per_block_task + Prefab`; for example, for the ReachTask the prefab would be called ReachPrefab or for ThrowTask the prefab would be ThrowPrefab. Next attach onto the parent object in the hierarchy the script we made. This script is will handle the task functionality and is the `BaseTask` script that `currentTask` looks for. 
+Within the JSON file depending on the `per_block_task` defined the name will be added to a list in `ExperimentController` called `taskPrefabNames`. There should also be a respective prefab within `Assets > Resources > Prefabs` in the Unity Editor. The prefab naming convention is `Task Name + Prefab`; for example, for the ReachTask the prefab would be called ReachPrefab or for ThrowTask the prefab would be ThrowPrefab. Next attach onto the parent object in the hierarchy the script we made. So for ReachPrefab it should have a ReachTask script. `ExperimentGenerator` will handle finding the prefab in `Assets > Resources > Prefabs` and `ExperimentController` will handle creating it. `ExperimentController` than looks for and gets the `BaseTask` script on the prefab parent object; this is set as the `currentTask`. This script attached to the parent object handles the specific things in the trial such as if an object is picked up or if a certain position is reached with the VR controller for example. `ExperimentController` handles moving onto the next trial/block or stopping the experiment when finished.
 
-So going back to the last example: the ReachPrefab prefab would have the ReachTask script component attached to the root GameObject. Then when the prefab is created, `ExperimentGenerator` gets ReachTask script and calls `SetUp()` and begins running the trials. Also there are objects in these prefabs that also follow a naming scheme. It is best to copy a prefab from the preexisting ones and remove objects that are not needed (keeping at least the camera) and adding ones needed.
+So going back to the last example: the ReachPrefab prefab would have the ReachTask script component attached to the root GameObject. Then when the prefab is created, `ExperimentController` gets ReachTask script and calls `SetUp()` and begins running the trials. Also there are objects in these prefabs that also follow a naming scheme. It is best to copy a prefab from the preexisting ones and remove objects that are not needed (keeping at least the camera) and adding ones needed.
 
 ## More on Tasks
 Within newly created task objects the `LogParameter()` must be overridden as it is an abstract method. The rest of the tasks functionality is up to the creator. New functions and fields can be created if needed. Calls to the parent functions for the virtual functions (`Setup()`, `TaskBegin()`, and `TaskEnd()`) are recommended to be called within the child classes. Some of these functions call to find objects that are commonly found in tasks (for example the `PrefabCamera`).
