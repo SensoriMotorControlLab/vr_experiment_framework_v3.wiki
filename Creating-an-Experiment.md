@@ -32,10 +32,16 @@ Key value pairs are used to define the parameters of the experiment. Other key-v
 |user_vr|boolean|is the experiment in VR|
 |optional_params|object array|array of varying elements that are used in certain cases|
 |per_block_task|string array|the type of experiment run in the block|
-|per_block_*|any|keys with the per_block_ prefix will be associated with each corresponding block|
-|per_trial_*|any|the values for keys with the per_trial_ prefix should associate with a key-value pair defined in the JSON|
+|per_block_*|any|values defined for each block|
+|per_trial_*|any|values defined for each trial|
+|per_block_list_*|any|points to a list that will be pseudo randomized (see above example)|
 
-Regarding the `per_block_` and `per_trial_` prefix; the objects will be added with the same key without the respective `per_block_` or `per_trial_`. For example above the `"per_block_list_target_angle"` will become just `"list_target_angle"` and will associate with the same list value in the JSON.
+## Where the JSON info is saved ##
+For the `per_block_`, `per_trial_`, and `per_block_list` prefix; the objects will be added into `ExpList` in `ExperimentController` with the same key without the respective prefix; `per_block_`, `per_trial_`, or `per_block_list_`. For example above the `"per_block_list_target_angle"` will become just `"target_angle"` and will associate with the same values set in the JSON.
+
+Within `ExperimentController` there is `expLists` which is a dictionary of string kets and List<object> values. All key value pairs described in the JSON will be stored here. As mentioned earlier per_block_list_target_angle can be accessed from `expLists` like this: expLists["target_angle"]. Note that the returned object is a list of object types.
+
+Alternatively the `session` object within `ExperimentController` also has the associated block with a similar set up. So another way that already converts the list object is by doing `ExperimentController.Instance.Session.CurrenBlock.settings.GetFloat("target_angle");`. The get statement after settings depends on the type of value set up in the JSON.
 
 ## Creating a task script
 The `BaseTask` class handles setting up and running the trials. This is done from `ExperimentController` which calls on functions within `currentTask`.  You can think as a single Task as a UXF Block. That being for every block there will be a task that represents it and runs the trials for that block; as such `currentTask` represents the current block. All tasks inherit from the class `BaseTask`. It is best to call the base class function for the virtual methods: `SetUp()`, `TaskBegin()`, and `TaskEnd()`. The abstract methods that must be overridden are: `LogParameters()`. Below is an example of making a new task:
