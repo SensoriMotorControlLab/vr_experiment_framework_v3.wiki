@@ -4,7 +4,6 @@ Handles everything regarding the experiment such as the creation, starting and e
 |Name|Summary|Access|Type|
 |----|-------|------|----|
 |expLists|Dictionary of the lists for experiment defined in `ExperimentGenerator`|private|Dictionary<string, List\<object>>|
-|taskPrefabNames|List of the prefab names in Resources > Prefab to spawn|public|List\<string>|
 |vrCtlr|The VR controller GameObject|public|GameObject|
 |vrPrefab|The prefab to spawn if using VR|public|GameObject|
 |currentTask|The active task|private|BaseTask|
@@ -16,7 +15,7 @@ Handles everything regarding the experiment such as the creation, starting and e
 |Name|Summary|Access|Returns|
 |----|-------|------|-------|
 |SessionBegin(Session session)|UXF SessionBegin method|public|void|
-|CenterOVRPlayerController()|Center the OVRPlayerController to the dock location|public|void|
+|CenterOVRPlayerController()|Center the OVRPlayerController to the VR position GameObject|public|void|
 |BeginNextTrial()|Begin the next trial, if available. On the final trial this call will end the experiment|public|void|
 |TrialBegin()|UXF TrialBegin method|public|void|
 |TrialEnd()|UXF TrialEnd method|public|void|
@@ -45,13 +44,13 @@ Handles the input (position and if applicable rotation) of connected devices. `I
 |----|-------|------|----|
 |vrHands|The hands to use if using VR, the string key is the name of the hand (not necessarily the GameObject) default is LeftHand and RightHand|private|Dictionary<string, GameObject>|
 |inputDevices|Dictionary of the imputed devices, the int key is level of priority (higher value means first to call), sorted by lowest priority to highest priority by default|private|SortedDictionary<int, InputDeviceProperties>|
-|InputType|Defined as NONE, SPATIAL (XYZ 3D space), and RAY (raycast, usually the ray origin|public|enum|
+|InputType|Defined as NONE, SPATIAL (XYZ 3D space), and RAY (raycast, usually defines the ray origin)|public|enum|
 |HIGHEST_PRIORITY|Highest priority for the InputHandler (usually VR touch controllers)|private|const int|
 |HEADSET_DEVICE_NAME|Name Unity InputDevice associated with the headset device when using OpenXR|private|const string|
 |MOUSE_NAME|Name Unity InputDevice associated with the mouse|private|const string|
 |TOUCH_CONTROLLER_NAME|Name Unity InputDevice associated with the VR controllers when using OpenXR|private|const string|
 |JSON_VR|JSON string to use VR controllers|public|const string|
-|domHand|Dominant hand to track|private|string|
+|domHand|Dominant hand to track, used for default value for get hand transforms when no hand is specified|private|string|
 ### Functions
 |Name|Summary|Access|Returns|
 |----|-------|------|-------|
@@ -84,6 +83,7 @@ Handles the actual experiment (spawning prefabs, checking if location reached, i
 |Name|Summary|Access|Type|
 |----|-------|------|-------|
 |home|Home GameObject for the experiment; this is usually the position the participant reaches to end the trial (after reaching for the target)|protected|GameObject|
+|vrPos|GameObject used to define where the VR controller should spawn|protected|GameObject|
 |dock|Docking GameObject for the experiment; this is usually the position the participant reaches to for the start of the trial|protected|GameObject|
 |plane|Plane object for the scene|protected|GameObject|
 |target|Target GameObject for the experiment; this is usually the position the participant reaches to|protected|GameObject|
@@ -93,10 +93,10 @@ Handles the actual experiment (spawning prefabs, checking if location reached, i
 |targetAngles|Angles for the target rotation|protected|List\<float>|
 |currentTrial|Current trial number for the task|protected|int|
 |totalTrials|Total number of trials for the task|protected|int|
-|currentStep|Current step for the task, increases when actions are complete (i.e. reaching a location), and when this becomes equal to `maxSteps` the parameter `finished` = true and the task for this current number of trials is complete|protected|int|
+|currentStep|Current step for the task, increases when defined actions are complete (i.e. reaching a location), and when this becomes equal to `maxSteps` the parameter `finished` = true and the task for this current number of trials is complete|protected|int|
 |maxSteps|Number of steps for the task to be finished|protected|int|
-|finished|Have we reached the final step|protected|bool|
-|ready|Has the task been setup by calling `SetUp()`|public|bool|
+|finished|Returns true if final step reached|protected|bool|
+|ready|Returns true if the task been setup by calling `SetUp()`|public|bool|
 ### Functions
 Most are virtual and are expected to be called from the child classes.
 |Name|Summary|Access|Returns|
