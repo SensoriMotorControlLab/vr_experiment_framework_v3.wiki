@@ -7,4 +7,4 @@ Head over to our [Creating an Experiment](https://github.com/SensoriMotorControl
 For paradigms like visuomotor rotations, we also have hardware and accessories you can use in the lab.
 
 Note: We also have a helper app to create working JSON files in a GUI (WIP).
-### [See custom experiments here](https://github.com/SensoriMotorControlLab/vr_experiment_framework_v3/wiki/Experiments)
+## [See custom experiments here](https://github.com/SensoriMotorControlLab/vr_experiment_framework_v3/wiki/Experiments)
